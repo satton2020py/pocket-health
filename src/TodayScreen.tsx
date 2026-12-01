@@ -637,11 +637,12 @@ export function TodayScreen(props: Props) {
           hitSlop={6}
           style={[styles.dayArrow, !canBack && styles.disabled]}
         >
-          <Text style={styles.dayArrowText}>‹</Text>
+          <Text style={styles.dayArrowText}>{'<'}</Text>
         </Pressable>
-        <Text style={[styles.title, styles.dayTitle]}>
-          {isToday ? `今日 ${dayLabel(day)}` : dayLabel(day)}
-        </Text>
+        <View style={styles.dayCenter}>
+          <Text style={styles.dayCaption}>{isToday ? '今日' : offset === 1 ? '昨日' : `${offset}日前`}</Text>
+          <Text style={styles.title}>{dayLabel(day)}</Text>
+        </View>
         <Pressable
           onPress={() => go(offset - 1)}
           disabled={isToday}
@@ -650,13 +651,13 @@ export function TodayScreen(props: Props) {
           hitSlop={6}
           style={[styles.dayArrow, isToday && styles.disabled]}
         >
-          <Text style={styles.dayArrowText}>›</Text>
+          <Text style={styles.dayArrowText}>{'>'}</Text>
         </Pressable>
       </View>
       {!isToday ? (
         <View style={styles.pastBar}>
           <Text style={[styles.sub, styles.flex]}>
-            {offset === 1 ? '昨日' : `${offset}日前`}の記録を見ています。体重と睡眠はこの日の分として記録されます。
+            過去の日を見ています。体重と睡眠はこの日の分として記録されます。
           </Text>
           <Pressable onPress={() => go(0)} accessibilityRole="button" hitSlop={6}>
             <Text style={styles.link}>今日に戻る</Text>
@@ -717,17 +718,20 @@ const makeStyles = (p: Palette) =>
   StyleSheet.create({
     wrap: { gap: 16 },
     flex: { flex: 1 },
-    dayRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-    dayTitle: { flex: 1, textAlign: 'center' },
+    dayRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
+    dayCenter: { flex: 1, alignItems: 'center' },
+    dayCaption: { fontSize: 13, fontWeight: '700', color: p.muted },
     dayArrow: {
-      width: 40,
-      height: 40,
-      borderRadius: 20,
+      width: 48,
+      height: 48,
+      borderRadius: 24,
+      borderWidth: 1,
+      borderColor: p.line,
       alignItems: 'center',
       justifyContent: 'center',
       backgroundColor: p.surface,
     },
-    dayArrowText: { color: p.accent, fontSize: 26, fontWeight: '800', lineHeight: 30 },
+    dayArrowText: { color: p.accent, fontSize: 22, fontWeight: '800' },
     disabled: { opacity: 0.3 },
     pastBar: {
       flexDirection: 'row',
